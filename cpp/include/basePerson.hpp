@@ -25,7 +25,7 @@ protected:
 protected:
     BasePerson(std::string_view firstName, std::string_view lastName, std::string_view middleName);
     BasePerson()                             = delete;
-    BasePerson(const BasePerson&)            = delete;
+    BasePerson(const BasePerson& other);
     BasePerson(BasePerson&&)                 = delete;
     BasePerson& operator=(const BasePerson&) = delete;
     BasePerson& operator=(BasePerson&&)      = delete;
