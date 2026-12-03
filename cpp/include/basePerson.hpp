@@ -53,6 +53,11 @@ public:
     {
         return m_middleName;
     }
+
+    void SetFirstName(std::string_view firstName)
+    {
+        m_firstName = firstName;
+    }
 };
 
 };
