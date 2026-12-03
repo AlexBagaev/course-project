@@ -30,6 +30,11 @@ public:
     void InvalidatePass();
     void ValidatePass();
 
+    [[nodiscard]] std::int32_t GetPassCount()
+    {
+        return m_passCount;
+    }
+
     [[nodiscard]] bool GetValid() const
     {
         return m_valid;
