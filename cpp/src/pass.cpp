@@ -7,37 +7,50 @@ Pass::Pass(std::string_view id, std::int32_t accessLevel, bool valid)
     : m_id{ id }
     , m_accessLevel{ accessLevel }
     , m_valid{ valid }
-    {}
+    {   
+        ++m_passCount;
+        std::cout << "Вызван конструктор с параметрами класса Pass\n";
+    }
 
-void Pass::InvalidatePass(bool& m_valid)
+Pass::Pass(const Pass& other)
+    : m_id {other.m_id }
+    , m_accessLevel{ other.m_accessLevel }
+    , m_valid{ other.m_valid }
+{   
+    ++m_passCount;
+    std::cout << "Вызван конструктор копирования класса Pass\n";
+}    
+
+void Pass::InvalidatePass()
 {
     if (m_valid)
     {
         m_valid = false;
-        std::cout << "The pass " << m_id << "  has been invalidate." << std::endl;
+        std::cout << "Пропуск " << m_id << "  был дезактивирован" << std::endl;
     }
     else 
     {
-        std::cout << "The pass " << m_id << "  has already been invalidate." << std::endl;
+        std::cout << "Пропуск " << m_id << " уже не активен." << std::endl;
     }
 }
 
-void Pass::Pass::ValidatePass(bool& m_valid)
+void Pass::Pass::ValidatePass()
 {
     if (m_valid)
     {
-        std::cout << "The pass " << m_id << " has already been valid" << std::endl;
+        std::cout << "Пропуск " << m_id << " уже активен" << std::endl;
     }
     else
     {
         m_valid = true;
-        std::cout << "The pass " << m_id << "  has been validate." << std::endl;
+        std::cout << "Пропуск " << m_id << "  был активирован." << std::endl;
     }
 }
 
 Pass::~Pass()
-{
-    std::cout << "The pass " << m_id << " has been destroyed" << std::endl;
+{   
+    --m_passCount;
+    std::cout << "Был вызван деструктор класса Pass\n";
 }
  
 } // namespace pass 

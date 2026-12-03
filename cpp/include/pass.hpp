@@ -12,6 +12,7 @@ namespace pass
 class Pass 
 {
 private:
+    static inline int32_t m_passCount{ 0 };
     std::string m_id{ };
     std::int32_t m_accessLevel{ };
     bool m_valid{ false };
@@ -20,14 +21,14 @@ public:
     Pass(std::string_view id, std::int32_t accessLevel, bool Valid);
 
     Pass()                      = default;
-    Pass(const Pass&)           = delete;
+    Pass(const Pass& other);
     Pass(Pass&&)                = delete;
     Pass operator=(const Pass&) = delete;
     Pass& operator=(Pass&&)     = delete;
     ~Pass();
         
-    void InvalidatePass(bool& m_valid);
-    void ValidatePass(bool& m_valid);
+    void InvalidatePass();
+    void ValidatePass();
 
     [[nodiscard]] bool GetValid() const
     {
