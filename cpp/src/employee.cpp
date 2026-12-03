@@ -52,20 +52,20 @@ void Employee::CreatePass()
 {   
     std::string firstSymbol;
     CalculateAccessLevel();
-
-      if (m_positionType == "office" || m_positionType == "офис") 
+    
+    if (m_positionType == "office" || m_positionType == "офис") 
     {
-        m_pass->SetAccessLevel(2);
+        firstSymbol = "M";
     } 
     else if(m_positionType == "worker" || m_positionType == "рабочий")
     {
-        m_pass->SetAccessLevel(3);
+        firstSymbol = "W";
     } 
     else if(m_positionType == "security" || m_positionType == "охрана")
     {
-        m_pass->SetAccessLevel(4); 
+        firstSymbol = "S"; 
     }
-    
+
     if (m_pass->GetPassCount() < 10)
     {
         m_pass->SetId(firstSymbol + std::string("00") + std::to_string(m_pass->GetPassCount()));
