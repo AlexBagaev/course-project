@@ -29,4 +29,5 @@ public abstract class BasePerson {
   public void displayInfo() {
     System.out.println("ФИО: " + firstName + " " + middleName + " " + lastName);
   }
+  public void setFirstName(String firstName) { this.firstName = firstName; }
 }
