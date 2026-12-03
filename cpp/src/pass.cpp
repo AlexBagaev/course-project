@@ -55,7 +55,6 @@ void Pass::Pass::ValidatePass()
 
 Pass::~Pass()
 {   
-    --m_passCount;
     std::cout << "Был вызван деструктор класса Pass\n";
 }
  
