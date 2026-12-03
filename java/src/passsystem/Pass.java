@@ -33,6 +33,7 @@ public class Pass {
   public void setId(String id) { this.id = id;}
   public void setAccessLevel(int accessLevel) { this.accessLevel = accessLevel; }
   public void setValidPass(boolean validPass) { this.validPass = validPass; }
+  public static int getPassCount() { return passCounter; }
 
   public void validatePass() {
     if (validPass) {
