@@ -22,9 +22,9 @@ public abstract class BasePerson {
     System.out.println("Вызван конструктор копирования класса BasePerson"); 
   }
 
-  public abstract void CalculateAccessLevel();
+  public abstract void calculateAccessLevel();
   public abstract String getType();
-  public abstract void CreatePass();
+  public abstract void createPass();
 
   public void displayInfo() {
     System.out.println("ФИО: " + firstName + " " + middleName + " " + lastName);
