@@ -1,33 +1,62 @@
-import java.lang.ref.WeakReference;
 import passsystem.*;
 
 public class Program {
 
-  public static void main(String[] args) {
-    System.out.println("=== Демонстрация фрагмента сценария ===");
-    System.out.println("=== Демонстрация работы ссылок ===");
+public static void main(String[] args) {
 
-    Pass pass1 = new Pass("L0004",4,false);
-    Pass pass2 = pass1;
-    pass2.validatePass();
-    pass1.toString();
+    System.out.println("=== 1. Демонстрация поверхностного и глубокого копирования ===\n");
 
-    Checkpoint kpp1 = new Checkpoint("kpp1","entry",4,pass1);
-    kpp1.scanPass();
+    {
+    System.out.println("=== Создание объектов поверхностного копирования ===");
+    Contractor original = new Contractor("Иван", "Иванов", "Иванович","Стройцентр", "ремонт");
+    Contractor copy = original;
+    System.out.println("\n=== Информация об объектах ===");
+    System.out.println("Первый объект:");
+    original.displayInfo();
+    System.out.println("Второй объект:");
+    copy.displayInfo();
+    System.out.println("\n=== Изменим имя копии и выведем оригинал ===");
+    copy.setFirstName("Олег");
+    original.displayInfo();
+    }  
 
-    System.out.println("=== Освобождение ресурсов без дестурктора ===");
-    try (AccessLog log = new AccessLog("История входа")) {
-      log.write(kpp1.printScanRez());
-      System.out.println("Выход из try");
+    System.out.println("\n=== Создание объекта глубокого копирования ===");
+
+    {
+    Contractor original = new Contractor("Иван", "Иванов", "Иванович","Стройцентр", "ремонт");
+
+    Contractor copy = new Contractor(original);
+
+    System.out.println("=== Информация об объектах ===");
+    System.out.println("Первый объект:");
+    original.displayInfo();
+
+    System.out.println("Второй объект:");
+    copy.displayInfo();
+
+    System.out.println("\n=== Изменим имя копии и выведем оригинал ===");
+    copy.setFirstName("Олег");
+    original.displayInfo();
+
+    System.out.println("\n=== Уничтожим объекты ===");
     }
 
-    System.out.println("=== Демонстрация работы сборщика мусора ===");
-    Pass temp = new Pass("T0000",0,false);
-    WeakReference<Pass> watcher = new WeakReference<>(temp);
+  System.out.println("\n=== 2. Обращение к объектам через базовый указатель ===");
 
-    System.out.println(watcher.get() != null);
-    temp = null;
-    System.gc();
-    System.out.println(watcher.get() != null);
+  BasePerson[] arr = new BasePerson[3];
+
+  arr[0] = new Contractor("Иван", "Иванов", "Иванович","Стройцентр", "ремонт");
+  arr[1] = new Employee("Олег", "Бобров", "Сергеевич","рабочий");
+  arr[2] = new Contractor("Борис", "Гусев", "Олегович","Экоцентр", "экология");
+
+  for (int i = 0; i < 3; i++) {
+    System.out.println("Объект номер " + (i + 1));
+    arr[i].displayInfo();
+  }
+  System.out.println("\n=== Уничтожим объекты массива ===");
+
+  for (int i = 0; i < 3; i++) {
+    arr[i] = null;
+  }
   }
 }
