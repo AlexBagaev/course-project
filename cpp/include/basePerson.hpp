@@ -20,7 +20,7 @@ private:
     std::string m_middleName{ BASE_NAME };
 
 protected:
-    std::unique_ptr<pass::Pass> pass { nullptr };
+    std::unique_ptr<pass::Pass> m_pass { nullptr };
 
 protected:
     BasePerson(std::string_view firstName, std::string_view lastName, std::string_view middleName);
