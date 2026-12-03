@@ -20,7 +20,7 @@ private:
 public:
     Pass(std::string_view id, std::int32_t accessLevel, bool Valid);
 
-    Pass()                      = default;
+    Pass();
     Pass(const Pass& other);
     Pass(Pass&&)                = delete;
     Pass operator=(const Pass&) = delete;
