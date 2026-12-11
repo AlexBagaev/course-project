@@ -1,11 +1,12 @@
 #pragma once
 
 #include "basePerson.hpp"
+#include "IPassManage.hpp"
 
 namespace person
 {
 
-class Contractor : public BasePerson
+class Contractor : public BasePerson, public IPassManager
 {
 private:
     std::string m_company{ };
@@ -15,19 +16,18 @@ public:
     Contractor(std::string_view firstName, std::string_view lastName, std::string_view middleName
         , std::string_view company, std::string_view workField);
     Contractor()                             = delete;
-    Contractor(const Contractor& other);
+    Contractor(const Contractor& other)      = delete;
     Contractor(Contractor&&)                 = delete;
     Contractor& operator=(const Contractor&) = delete;
     Contractor& operator=(Contractor&&)      = delete;
-    ~Contractor();
+    ~Contractor()                            = default;
 
-private:
-    std::int32_t CalculateAccessLevel() override;
-
-public:
+    void CalculateAccessLevel() override;
     void DisplayInfo() const override;
     std::unique_ptr<BasePerson> Clone() const override;
     void CreatePass() override;
+    void ActivatePass() override;
+    void DisactivatePass() override;
 
     [[nodiscard]] std::string GetType() const override
     {

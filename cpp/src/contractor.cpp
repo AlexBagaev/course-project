@@ -12,20 +12,7 @@ Contractor::Contractor(std::string_view firstName, std::string_view lastName, st
     std::cout << "Вызыван конструктор с параметрами Contractor\n";
 }
 
-Contractor::Contractor(const Contractor& other)
-    : BasePerson(other)
-    , m_company{ other.m_company }
-    , m_workField{ other.m_workField }
-{
-    std::cout << "Вызван конструктор копирования Contractor\n";
-}
-
-Contractor::~Contractor()
-{
-    std::cout << "Вызван деструктор класса Contractor\n";
-}
-
-std::int32_t Contractor::CalculateAccessLevel()
+void Contractor::CalculateAccessLevel()
 {   
     if (m_workField == "repair" || m_workField == "ремонт") 
     {
@@ -39,7 +26,7 @@ std::int32_t Contractor::CalculateAccessLevel()
     {
         m_pass->SetAccessLevel(3); 
     }
-    return 1;
+
 }
 
 void Contractor::DisplayInfo() const 
@@ -71,6 +58,32 @@ void Contractor::CreatePass()
 std::unique_ptr<person::BasePerson> Contractor::Clone() const
 {
     return std::make_unique<person::Contractor>(*this);
+}
+
+void Contractor::ActivatePass() 
+{
+    if (m_pass->GetValid())
+    {
+        std::cout << "Пропуск был уже активирован\n";
+    }
+    else 
+    {
+        m_pass->SetValid(true);
+        std::cout << "Пропуск активирован\n";
+    }
+}
+
+void Contractor::DisactivatePass()
+{
+    if (m_pass->GetValid())
+    {   
+        m_pass->SetValid(false);
+        std::cout << "Пропуск дезактивирован\n";
+    }
+    else 
+    {
+        std::cout << "Пропуск уже дезактивирован\n";
+    }
 }
 
 };
