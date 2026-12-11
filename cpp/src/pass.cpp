@@ -27,32 +27,6 @@ Pass::Pass(const Pass& other)
     std::cout << "Вызван конструктор копирования класса Pass\n";
 }    
 
-void Pass::InvalidatePass()
-{
-    if (m_valid)
-    {
-        m_valid = false;
-        std::cout << "Пропуск " << m_id << "  был дезактивирован" << std::endl;
-    }
-    else 
-    {
-        std::cout << "Пропуск " << m_id << " уже не активен." << std::endl;
-    }
-}
-
-void Pass::Pass::ValidatePass()
-{
-    if (m_valid)
-    {
-        std::cout << "Пропуск " << m_id << " уже активен" << std::endl;
-    }
-    else
-    {
-        m_valid = true;
-        std::cout << "Пропуск " << m_id << "  был активирован." << std::endl;
-    }
-}
-
 Pass::~Pass()
 {   
     std::cout << "Был вызван деструктор класса Pass\n";

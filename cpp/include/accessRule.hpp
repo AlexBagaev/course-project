@@ -4,6 +4,9 @@
 #include <string_view>
 #include <iostream>
 #include <cstdint>
+#include "basePerson.hpp"
+#include <memory>
+#include "vizitor.hpp"
 
 namespace rules 
 {
@@ -22,10 +25,11 @@ public:
     AccessRules(AccessRules&&)                = delete;
     AccessRules operator=(const AccessRules&) = delete;
     AccessRules operator=(AccessRules&&)      = delete;
-    ~AccessRules();
+    ~AccessRules()                            = default;
 
    bool IsPassValid(bool passValid);
    bool IsAccessLevelCorrespond(std::int32_t passAccessLevel);
+   bool IsCanPass(person::BasePerson& person);
     
 };
 
