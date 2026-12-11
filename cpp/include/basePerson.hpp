@@ -35,7 +35,10 @@ public:
     virtual void DisplayInfo() const;
     virtual std::unique_ptr<BasePerson> Clone() const = 0;
 
-    [[nodiscard]] virtual std::string GetType() const = 0;
+    [[nodiscard]] std::string GetType() const
+    {
+        return "Субъект СКУД";
+    }
 
     [[nodiscard]] std::string GetFirstName() const
     {

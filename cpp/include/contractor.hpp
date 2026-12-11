@@ -29,9 +29,9 @@ public:
     void ActivatePass() override;
     void DisactivatePass() override;
 
-    [[nodiscard]] std::string GetType() const override
+    [[nodiscard]] std::string GetType() const 
     {
-        return "Contractor";
+        return "Подрядчик";
     }
 };
 
