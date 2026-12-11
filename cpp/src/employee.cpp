@@ -76,11 +76,6 @@ void Employee::CreatePass()
     m_pass->SetValid(true);
 }
 
-std::unique_ptr<person::BasePerson> Employee::Clone() const
-{
-    return std::make_unique<person::Employee>(*this);
-}
-
 void Employee::ActivatePass() 
 {
     if (m_pass->GetValid())

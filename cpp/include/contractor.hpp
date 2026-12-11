@@ -28,7 +28,6 @@ public:
 
     void CalculateAccessLevel() override;
     void DisplayInfo() const override;
-    std::unique_ptr<BasePerson> Clone() const override;
     void CreatePass() override;
     void ActivatePass() override;
     void DisactivatePass() override;

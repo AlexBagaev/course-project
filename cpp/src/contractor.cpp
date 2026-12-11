@@ -62,11 +62,6 @@ void Contractor::CreatePass()
 
 }
 
-std::unique_ptr<person::BasePerson> Contractor::Clone() const
-{
-    return std::make_unique<person::Contractor>(*this);
-}
-
 void Contractor::ActivatePass() 
 {
     if (m_pass->GetValid())

@@ -30,7 +30,6 @@ protected:
 public:
     virtual ~BasePerson() = default; 
     virtual void DisplayInfo() const;
-    virtual std::unique_ptr<BasePerson> Clone() const = 0;
 
     [[nodiscard]] std::string GetType() const
     {
