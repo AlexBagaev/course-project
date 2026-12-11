@@ -8,6 +8,19 @@ AccessRules::AccessRules(std::string_view rulesName, std::int32_t zoneAccessLeve
     , m_zoneAccessLevel { zoneAccessLevel }
     {}
 
+bool IsCanPass(person::BasePerson& person)
+{
+    if(dynamic_cast<person::Vizitor*>(&person))
+    {
+        std::cout << "Вход невозможен\n";
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}
+
 bool AccessRules::IsPassValid(bool passValid)
 {
     if (!passValid) 
@@ -29,11 +42,6 @@ bool AccessRules::IsAccessLevelCorrespond(std::int32_t passAccessLevel)
         std::cout << "The access level of this pass does not match the zone access level." << std::endl;
         return false;
     }
-}
-
-AccessRules::~AccessRules()
-{
-    std::cout << "The access rules " << m_rulesName << " has been destroyed" << std::endl;
 }
 
 } // namespace rules

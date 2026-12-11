@@ -4,6 +4,9 @@
 #include <string_view>
 #include <iostream>
 #include <cstdint>
+#include "basePerson.hpp"
+#include <memory>
+#include "vizitor.hpp"
 
 namespace rules 
 {
@@ -26,6 +29,7 @@ public:
 
    bool IsPassValid(bool passValid);
    bool IsAccessLevelCorrespond(std::int32_t passAccessLevel);
+   bool IsCanPass(person::BasePerson& person);
     
 };
 
