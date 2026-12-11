@@ -35,25 +35,6 @@ public class Pass {
   public void setValidPass(boolean validPass) { this.validPass = validPass; }
   public static int getPassCount() { return passCounter; }
 
-  public void validatePass() {
-    if (validPass) {
-      System.out.printf("Пропуск %s уже активирован.\n", id);
-    } else {
-      validPass = true;
-      System.out.printf("Пропуск %s был активирован.\n", id);
-    }
-  }
-
-  public void invalidatePass() {
-    if (validPass) {
-      validPass = false;
-      System.out.printf("Пропуск %s был успешно деактивирован.\n", id);
-    } else {
-      System.out.printf("Пропуск %s уже деактивирован.\n", id);
-    }
-    
-  }
-
   @Override 
   public String toString() {
     return "Состояние пропуска" + id + ": "
