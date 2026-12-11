@@ -32,9 +32,7 @@ protected:
 
 public:
     virtual ~BasePerson();
-    virtual std::int32_t CalculateAccessLevel() = 0;
     virtual void DisplayInfo() const;
-    virtual void CreatePass() = 0;
     virtual std::unique_ptr<BasePerson> Clone() const = 0;
 
     [[nodiscard]] virtual std::string GetType() const = 0;
