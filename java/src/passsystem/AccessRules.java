@@ -5,6 +5,15 @@ public class AccessRules {
   private int zoneAccessLevel;
   private String rulesName;
 
+  public boolean IsCanPass(BasePerson person) {
+    if (person instanceof Vizitor) {
+      System.out.println("Невозможно совершить проход");
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   public AccessRules (String rulesName, int zoneAccessLevel) {
     this.rulesName = rulesName;
     this.zoneAccessLevel = zoneAccessLevel;
