@@ -8,9 +8,7 @@ Contractor::Contractor(std::string_view firstName, std::string_view lastName, st
     : BasePerson(firstName,lastName, middleName)
     , m_company{ company }
     , m_workField{ workField }
-{
-    std::cout << "Вызыван конструктор с параметрами Contractor\n";
-}
+    {}
 
 void Contractor::CalculateAccessLevel()
 {   
@@ -38,8 +36,15 @@ void Contractor::DisplayInfo() const
 }
 
 void Contractor::CreatePass() 
-{
+{   
+    if (m_pass != nullptr) 
+    {
+        throw std::runtime_error("Пропусков не может быть больше одного\n"); 
+    }
+
+    m_pass = std::make_unique<pass::Pass>();
     CalculateAccessLevel();
+    
     if (m_pass->GetPassCount() < 10)
     {
         m_pass->SetId("C" + std::string("00") + std::to_string(m_pass->GetPassCount()));
@@ -53,6 +58,8 @@ void Contractor::CreatePass()
         m_pass->SetId("C" + std::to_string(m_pass->GetPassCount()));
     }
     m_pass->SetValid(true);
+
+
 }
 
 std::unique_ptr<person::BasePerson> Contractor::Clone() const

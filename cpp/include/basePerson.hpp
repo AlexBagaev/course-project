@@ -18,20 +18,17 @@ private:
     std::string m_firstName{ BASE_NAME };
     std::string m_lastName{ BASE_NAME };
     std::string m_middleName{ BASE_NAME };
-
-protected:
-    std::unique_ptr<pass::Pass> m_pass { nullptr };
-
+    
 protected:
     BasePerson(std::string_view firstName, std::string_view lastName, std::string_view middleName);
     BasePerson()                             = delete;
-    BasePerson(const BasePerson& other);
+    BasePerson(const BasePerson& other)      = delete;
     BasePerson(BasePerson&&)                 = delete;
     BasePerson& operator=(const BasePerson&) = delete;
     BasePerson& operator=(BasePerson&&)      = delete;
 
 public:
-    virtual ~BasePerson();
+    virtual ~BasePerson() = default; 
     virtual void DisplayInfo() const;
     virtual std::unique_ptr<BasePerson> Clone() const = 0;
 

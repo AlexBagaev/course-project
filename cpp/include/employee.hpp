@@ -11,7 +11,7 @@ class Employee : public BasePerson, public IPassManager
 {
 private:
     std::string m_positionType{ };
-    std::unique_ptr<pass::Pass> m_pass = std::make_unique<pass::Pass>();
+    std::unique_ptr<pass::Pass> m_pass{ nullptr };
 
 public:
     Employee(std::string_view firstName, std::string_view lastName, std::string_view middleName

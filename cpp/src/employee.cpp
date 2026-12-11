@@ -40,6 +40,12 @@ void Employee::DisplayInfo() const
 void Employee::CreatePass() 
 {   
     std::string firstSymbol;
+
+    if (m_pass != nullptr) 
+    {
+        throw("Пропусков не может быть больше одного!");
+    }
+
     CalculateAccessLevel();
     
     if (m_positionType == "office" || m_positionType == "офис") 
