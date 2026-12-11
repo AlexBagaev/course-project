@@ -50,6 +50,10 @@ public final class Contractor extends BasePerson implements PassManagable {
 
   @Override 
   public void activatePass() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+
   if (pass.getValidPass()) {
     System.out.printf("Пропуск уже активирован\n");
   } else {
@@ -60,6 +64,10 @@ public final class Contractor extends BasePerson implements PassManagable {
 
   @Override 
   public void disactivatePass() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+
   if (pass.getValidPass()) {
     pass.setValidPass(false );
     System.out.printf("Пропуск был успешно деактивирован.\n");
@@ -71,6 +79,10 @@ public final class Contractor extends BasePerson implements PassManagable {
 
   @Override 
   public void displayInfo() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+  
     System.out.println("Информация о работнике компании" + company);
     super.displayInfo();
     System.out.println("Сфера деятельности компании" + workField);

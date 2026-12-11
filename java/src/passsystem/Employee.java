@@ -59,6 +59,11 @@ public class Employee extends BasePerson implements PassManagable{
 
   @Override 
   public void activatePass() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+
+
   if (pass.getValidPass()) {
     System.out.printf("Пропуск уже активирован\n");
   } else {
@@ -69,6 +74,9 @@ public class Employee extends BasePerson implements PassManagable{
 
   @Override 
   public void disactivatePass() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }    
   if (pass.getValidPass()) {
     pass.setValidPass(false );
     System.out.printf("Пропуск был успешно деактивирован.\n");
@@ -82,6 +90,9 @@ public class Employee extends BasePerson implements PassManagable{
 
   @Override 
   public void displayInfo() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }    
   System.out.println("Информация о сотруднике ТЭЦ");
   super.displayInfo();
   System.out.println("Должность сотрудника" + positionType);
