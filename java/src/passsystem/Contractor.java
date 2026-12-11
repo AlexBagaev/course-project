@@ -1,8 +1,9 @@
 package passsystem;
 
-public final class Contractor extends BasePerson {
+public final class Contractor extends BasePerson implements PassManagable {
   private String company;
   private String workField;
+  private Pass pass = null;
 
   public Contractor(String firstName, String middleName, String lastName, String company, String workField) {
     super(firstName, middleName, lastName);
@@ -34,6 +35,7 @@ public final class Contractor extends BasePerson {
   @Override 
   public void createPass() {
     int idNum = Pass.getPassCount();
+    pass = new Pass();
     calculateAccessLevel();
     if (idNum < 10) {
       pass.setId("C" + "00" + String.valueOf(idNum));
@@ -47,7 +49,40 @@ public final class Contractor extends BasePerson {
   }
 
   @Override 
+  public void activatePass() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+
+  if (pass.getValidPass()) {
+    System.out.printf("Пропуск уже активирован\n");
+  } else {
+    pass.setValidPass(true);
+    System.out.printf("Пропуск  был активирован.\n");
+  }
+  }
+
+  @Override 
+  public void disactivatePass() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+
+  if (pass.getValidPass()) {
+    pass.setValidPass(false );
+    System.out.printf("Пропуск был успешно деактивирован.\n");
+  } else {
+    System.out.printf("Пропуск уже деактивирован.\n");
+  }
+  }
+
+
+  @Override 
   public void displayInfo() {
+  if (pass == null) {
+    throw new NoPassException("Пропуск ещё не был создан");
+  }
+  
     System.out.println("Информация о работнике компании" + company);
     super.displayInfo();
     System.out.println("Сфера деятельности компании" + workField);
