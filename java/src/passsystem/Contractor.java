@@ -9,14 +9,12 @@ public final class Contractor extends BasePerson implements PassManagable {
     super(firstName, middleName, lastName);
     this.company = company;
     this.workField = workField;
-    System.out.println("Вызван конструктор с параметрами класса Contractor");
   }
 
   public Contractor(Contractor other) {
     super(other);
     this.company = other.company;
     this.workField = other.workField;
-    System.out.println("Вызван конструктор копирования класса Contractor");
   }
 
   @Override 

@@ -16,7 +16,6 @@ public class Pass {
     this.accessLevel = accessLevel;
     this.validPass = validPass;
     ++passCounter;
-    System.out.println("Создан объект класса Pass");
   }
 
   public Pass(Pass other) {
@@ -24,7 +23,6 @@ public class Pass {
     this.accessLevel = other.accessLevel;
     this.validPass = other.validPass;
     ++passCounter;
-    System.out.println("Вызван конструктор копирования класса Pass");
   }
 
   public String getId() { return id; }

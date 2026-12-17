@@ -7,13 +7,11 @@ public class Employee extends BasePerson implements PassManagable{
   public Employee(String firstName, String middleName, String lastName, String positionType) {
     super(firstName, middleName, lastName);
     this.positionType = positionType;
-    System.out.println("Вызван конструктор с параметрами класса Employee");
   }
 
   public Employee(Employee other) {
     super(other);
     other.positionType = positionType;
-    System.out.println("Вызван конструктор копирования класса Employee");
   }
 
   @Override
