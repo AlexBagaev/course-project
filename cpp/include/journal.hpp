@@ -45,3 +45,9 @@ public:
 
 
 };  
+
+template <typename T>
+void PrintJournal(const T& journal)
+{
+    std::cout << journal << '\n';
+}
