@@ -43,6 +43,11 @@ public:
     return out;
     }
 
+    void CreateRecord(std::string_view message)
+    {
+        m_logs.push_back("[SYSTEM] " + std::string(message));
+        ++m_count;
+    }
 
 };  
 
