@@ -1,8 +1,12 @@
 #pragma once
 
 #include "iAccessPolicy.hpp"
-#include "checkpoint.hpp"
 #include "pass.hpp"
+
+namespace checkpoint
+{
+    class Checkpoint;
+}
 
 namespace policy
 {
