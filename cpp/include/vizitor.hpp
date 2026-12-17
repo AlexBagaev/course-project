@@ -4,7 +4,7 @@
 
 namespace person
 {
-class Vizitor
+class Vizitor : public BasePerson
 {
 public:
 Vizitor()                          = default;
