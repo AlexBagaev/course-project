@@ -8,7 +8,6 @@ public class Pass {
   private boolean validPass;
 
   public Pass() {
-    System.out.println("Вызван конструктор класса Pass");
   }
 
   public Pass(String id, int accessLevel, boolean validPass) {
