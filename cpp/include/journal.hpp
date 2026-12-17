@@ -8,8 +8,8 @@
 #include <cstdint>
 #include "IPassManage.hpp"
 
-/*template <typename T>
-    requires std::derived_from<T, person::IPassManager>*/
+template <typename T>
+    requires std::derived_from<T, person::IPassManager>
 class Journal
 {
 private:
@@ -47,6 +47,18 @@ public:
     {
         m_logs.push_back("[SYSTEM] " + std::string(message));
         ++m_count;
+    }
+
+    Journal<T>& operator+=(const std::string& record)
+    {
+        m_logs.push_back(record);
+        ++m_count;
+        return *this;
+    }
+
+    bool operator==(const Journal<T>& other) const
+    {
+        return m_name == other.m_name;
     }
 
 };  
