@@ -4,33 +4,38 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
-#include "accessRule.hpp"
 #include "pass.hpp"
+#include "iAccessPolicy.hpp"
+#include "repairPolicy.hpp"
+#include "standartPolicy.hpp"
 
 namespace checkpoint 
 {
 class Checkpoint 
 {
 private:
-    std::string m_checkpointName{ };
-    pass::Pass& m_currentPass;
-    std::unique_ptr<rules::AccessRules> m_rules{ nullptr };
-    bool m_scanRezult{ }; 
+    std::string m_checkpointName;
+    std::int32_t m_zoneAccessLevel;
+    std::unique_ptr<policy::IAccessPolicy> m_enterPolicy;
+    std::string m_status{ "normal" };
 
 public:
-    Checkpoint(std::string_view checkpointName, std::string_view rulesName, std::int32_t zoneAccessLevel, pass::Pass& currentPass);
+    Checkpoint(std::string_view checkpointName, std::int32_t zoneAccessLevel);
 
     Checkpoint()                            = delete;
     Checkpoint(const Checkpoint&)           = delete;
     Checkpoint(Checkpoint&&)                = delete;
     Checkpoint operator=(const Checkpoint&) = delete;
     Checkpoint operator=(Checkpoint&&)      = delete;
-    ~Checkpoint();
+    ~Checkpoint()                           = default;
     
-    
-    bool ScanPass();
-    void PrintScanRezult();
-        
+    void PrintRez(const pass::Pass& pass);
 
+    void ChangePolicy();
+
+    [[nodiscard]] std::int32_t GetAccessLevel() const 
+    {
+        return m_zoneAccessLevel;
+    }
 };
-} // namespace checkpoint 
+} 
