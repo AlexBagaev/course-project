@@ -18,6 +18,9 @@ public abstract class BasePerson {
   }
 
   public abstract String getType();
+  public String getFirstName() { return firstName; }
+  public String getMiddleName() { return middleName; }
+  public String getLastName() { return lastName; }
 
   public void displayInfo() {
     System.out.println("ФИО: " + firstName + " " + middleName + " " + lastName);
