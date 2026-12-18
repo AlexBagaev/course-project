@@ -2,61 +2,47 @@ import passsystem.*;
 
 public class Program {
 
-public static void main(String[] args) {
+    public static void main(String[] args) {
 
-    System.out.println("=== 1. Демонстрация поверхностного и глубокого копирования ===\n");
+        Journal<Contractor> contractorJournal =
+                new Journal<>("Журнал подрядчиков");
 
-    {
-    System.out.println("=== Создание объектов поверхностного копирования ===");
-    Contractor original = new Contractor("Иван", "Иванов", "Иванович","Стройцентр", "ремонт");
-    Contractor copy = original;
-    System.out.println("\n=== Информация об объектах ===");
-    System.out.println("Первый объект:");
-    original.displayInfo();
-    System.out.println("Второй объект:");
-    copy.displayInfo();
-    System.out.println("\n=== Изменим имя копии и выведем оригинал ===");
-    copy.setFirstName("Олег");
-    original.displayInfo();
-    }  
+        Journal<Employee> employeeJournal =
+                new Journal<>("Журнал сотрудников");
 
-    System.out.println("\n=== Создание объекта глубокого копирования ===");
+        Contractor contractor1 = new Contractor("Иван", "Иванов", "Иванович", "ООО Нефть", "ecology");
+        contractor1.createPass();
+        Contractor contractor2 = new Contractor("Иван", "Иванов", "Андреевич", "ООО РемПро", "repair");
+        contractor2.createPass();
 
-    {
-    Contractor original = new Contractor("Иван", "Иванов", "Иванович","Стройцентр", "ремонт");
+        contractorJournal.createRecord(contractor1, "Доступ разрешён");
+        contractorJournal.createRecord(contractor2, "Доступ запрещён");
 
-    Contractor copy = new Contractor(original);
+        contractorJournal.createRecord("Журнал подрядчиков создан");
 
-    System.out.println("=== Информация об объектах ===");
-    System.out.println("Первый объект:");
-    original.displayInfo();
+        Employee employee1 = new Employee("Алексей", "Алексеевич", "Иванович", "office");
+        employee1.createPass();
+        Employee employee2 = new Employee("Алексей", "Краснов", "Иванович", "worker");
+        employee2.createPass();
 
-    System.out.println("Второй объект:");
-    copy.displayInfo();
+        employeeJournal.createRecord(employee1, "Доступ разрешён");
+        employeeJournal.createRecord(employee2, "Доступ разрешён");
 
-    System.out.println("\n=== Изменим имя копии и выведем оригинал ===");
-    copy.setFirstName("Олег");
-    original.displayInfo();
+        employeeJournal.createRecord("Журнал сотрудников создан");
 
-    System.out.println("\n=== Уничтожим объекты ===");
+        System.out.println("=== ЖУРНАЛ ПОДРЯДЧИКОВ ===");
+        Journal.printJournal(contractorJournal);
+
+        System.out.println("\n=== ЖУРНАЛ СОТРУДНИКОВ ===");
+        Journal.printJournal(employeeJournal);
+
+        Journal<Contractor> anotherJournal =
+                new Journal<>("Журнал подрядчиков");
+
+        System.out.println("\n=== СРАВНЕНИЕ ЖУРНАЛОВ ===");
+        System.out.println(
+                "Журналы имеют одинаковое имя: "
+                + contractorJournal.equals(anotherJournal)
+        );
     }
-
-  System.out.println("\n=== 2. Обращение к объектам через базовый указатель ===");
-
-  BasePerson[] arr = new BasePerson[3];
-
-  arr[0] = new Contractor("Иван", "Иванов", "Иванович","Стройцентр", "ремонт");
-  arr[1] = new Employee("Олег", "Бобров", "Сергеевич","рабочий");
-  arr[2] = new Contractor("Борис", "Гусев", "Олегович","Экоцентр", "экология");
-
-  for (int i = 0; i < 3; i++) {
-    System.out.println("Объект номер " + (i + 1));
-    arr[i].displayInfo();
-  }
-  System.out.println("\n=== Уничтожим объекты массива ===");
-
-  for (int i = 0; i < 3; i++) {
-    arr[i] = null;
-  }
-  }
 }

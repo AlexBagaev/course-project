@@ -8,7 +8,6 @@ public class Pass {
   private boolean validPass;
 
   public Pass() {
-    System.out.println("Вызван конструктор класса Pass");
   }
 
   public Pass(String id, int accessLevel, boolean validPass) {
@@ -16,7 +15,6 @@ public class Pass {
     this.accessLevel = accessLevel;
     this.validPass = validPass;
     ++passCounter;
-    System.out.println("Создан объект класса Pass");
   }
 
   public Pass(Pass other) {
@@ -24,7 +22,6 @@ public class Pass {
     this.accessLevel = other.accessLevel;
     this.validPass = other.validPass;
     ++passCounter;
-    System.out.println("Вызван конструктор копирования класса Pass");
   }
 
   public String getId() { return id; }
@@ -34,25 +31,6 @@ public class Pass {
   public void setAccessLevel(int accessLevel) { this.accessLevel = accessLevel; }
   public void setValidPass(boolean validPass) { this.validPass = validPass; }
   public static int getPassCount() { return passCounter; }
-
-  public void validatePass() {
-    if (validPass) {
-      System.out.printf("Пропуск %s уже активирован.\n", id);
-    } else {
-      validPass = true;
-      System.out.printf("Пропуск %s был активирован.\n", id);
-    }
-  }
-
-  public void invalidatePass() {
-    if (validPass) {
-      validPass = false;
-      System.out.printf("Пропуск %s был успешно деактивирован.\n", id);
-    } else {
-      System.out.printf("Пропуск %s уже деактивирован.\n", id);
-    }
-    
-  }
 
   @Override 
   public String toString() {
