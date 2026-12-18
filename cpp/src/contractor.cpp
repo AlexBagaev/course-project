@@ -8,24 +8,9 @@ Contractor::Contractor(std::string_view firstName, std::string_view lastName, st
     : BasePerson(firstName,lastName, middleName)
     , m_company{ company }
     , m_workField{ workField }
-{
-    std::cout << "Вызыван конструктор с параметрами Contractor\n";
-}
+    {}
 
-Contractor::Contractor(const Contractor& other)
-    : BasePerson(other)
-    , m_company{ other.m_company }
-    , m_workField{ other.m_workField }
-{
-    std::cout << "Вызван конструктор копирования Contractor\n";
-}
-
-Contractor::~Contractor()
-{
-    std::cout << "Вызван деструктор класса Contractor\n";
-}
-
-std::int32_t Contractor::CalculateAccessLevel()
+void Contractor::CalculateAccessLevel()
 {   
     if (m_workField == "repair" || m_workField == "ремонт") 
     {
@@ -39,7 +24,7 @@ std::int32_t Contractor::CalculateAccessLevel()
     {
         m_pass->SetAccessLevel(3); 
     }
-    return 1;
+
 }
 
 void Contractor::DisplayInfo() const 
@@ -51,8 +36,15 @@ void Contractor::DisplayInfo() const
 }
 
 void Contractor::CreatePass() 
-{
+{   
+    if (m_pass != nullptr) 
+    {
+        throw std::runtime_error("Пропусков не может быть больше одного\n"); 
+    }
+
+    m_pass = std::make_unique<pass::Pass>();
     CalculateAccessLevel();
+    
     if (m_pass->GetPassCount() < 10)
     {
         m_pass->SetId("C" + std::string("00") + std::to_string(m_pass->GetPassCount()));
@@ -66,11 +58,34 @@ void Contractor::CreatePass()
         m_pass->SetId("C" + std::to_string(m_pass->GetPassCount()));
     }
     m_pass->SetValid(true);
+
+
 }
 
-std::unique_ptr<person::BasePerson> Contractor::Clone() const
+void Contractor::ActivatePass() 
 {
-    return std::make_unique<person::Contractor>(*this);
+    if (m_pass->GetValid())
+    {
+        std::cout << "Пропуск был уже активирован\n";
+    }
+    else 
+    {
+        m_pass->SetValid(true);
+        std::cout << "Пропуск активирован\n";
+    }
+}
+
+void Contractor::DisactivatePass()
+{
+    if (m_pass->GetValid())
+    {   
+        m_pass->SetValid(false);
+        std::cout << "Пропуск дезактивирован\n";
+    }
+    else 
+    {
+        std::cout << "Пропуск уже дезактивирован\n";
+    }
 }
 
 };

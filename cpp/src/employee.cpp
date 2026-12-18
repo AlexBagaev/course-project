@@ -11,19 +11,8 @@ Employee::Employee(std::string_view firstName, std::string_view lastName, std::s
     std::cout << "Вызыван конструктор с параметрами Employee\n";
 }
 
-Employee::Employee(const Employee& other)
-    : BasePerson(other)
-    , m_positionType{ other.m_positionType}
-{
-    std::cout << "Вызван конструктор копирования Employee\n";
-}
 
-Employee::~Employee()
-{
-    std::cout << "Вызван деструктор класса Employee\n";
-}
-
-std::int32_t Employee::CalculateAccessLevel()
+void Employee::CalculateAccessLevel()
 {   
     if (m_positionType == "office" || m_positionType == "офис") 
     {
@@ -37,7 +26,7 @@ std::int32_t Employee::CalculateAccessLevel()
     {
         m_pass->SetAccessLevel(4); 
     }
-    return 1;   
+   
 }
 
 void Employee::DisplayInfo() const 
@@ -51,6 +40,12 @@ void Employee::DisplayInfo() const
 void Employee::CreatePass() 
 {   
     std::string firstSymbol;
+
+    if (m_pass != nullptr) 
+    {
+        throw("Пропусков не может быть больше одного!");
+    }
+
     CalculateAccessLevel();
     
     if (m_positionType == "office" || m_positionType == "офис") 
@@ -81,9 +76,30 @@ void Employee::CreatePass()
     m_pass->SetValid(true);
 }
 
-std::unique_ptr<person::BasePerson> Employee::Clone() const
+void Employee::ActivatePass() 
 {
-    return std::make_unique<person::Employee>(*this);
+    if (m_pass->GetValid())
+    {
+        std::cout << "Пропуск был уже активирован\n";
+    }
+    else 
+    {
+        m_pass->SetValid(true);
+        std::cout << "Пропуск активирован\n";
+    }
+}
+
+void Employee::DisactivatePass()
+{
+    if (m_pass->GetValid())
+    {   
+        m_pass->SetValid(false);
+        std::cout << "Пропуск дезактивирован\n";
+    }
+    else 
+    {
+        std::cout << "Пропуск уже дезактивирован\n";
+    }
 }
 
 };

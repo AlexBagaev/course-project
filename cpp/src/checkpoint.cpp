@@ -3,43 +3,34 @@
 namespace checkpoint 
 {
 
-Checkpoint::Checkpoint(std::string_view checkpointName, std::string_view rulesName, std::int32_t zoneAccessLevel, pass::Pass& currentPass)
+Checkpoint::Checkpoint(std::string_view checkpointName,  std::int32_t zoneAccessLevel)
     : m_checkpointName{ checkpointName }
-    , m_currentPass{ currentPass }
+    , m_zoneAccessLevel{ zoneAccessLevel}
     {
-       m_rules = std::make_unique<rules::AccessRules>(rulesName, zoneAccessLevel );
+        m_enterPolicy = std::make_unique<policy::StandartPolicy>();
     }
 
-bool Checkpoint::ScanPass()
-{
-    bool check1 = m_rules->IsPassValid(m_currentPass.GetValid());
-    bool check2 = m_rules->IsAccessLevelCorrespond(m_currentPass.GetAccessLevel());
-    if (check1 && check2 )
-    {
-        return m_scanRezult = true;
-    }
-    else
-    {
-        return m_scanRezult = false;
-    }
-}
 
-void Checkpoint::PrintScanRezult()
-{
-    if (m_scanRezult)
-    {
-        std::cout << "Entry allowed" << std::endl;
+void Checkpoint::PrintRez(const pass::Pass& pass) {
+
+    if (m_enterPolicy->CheckPass(pass, *this)) {
+        std::cout << "Вход разрешён\n";
     }
     else 
     {
-        std::cout << "Entry disallow" << std::endl;
+        std::cout << "Вход запрещён\n";
     }
 }
 
-Checkpoint::~Checkpoint()
-{
-    std::cout << "The checkpoint " << m_checkpointName << " has been destroyed" << std::endl;
+void Checkpoint::ChangePolicy() {
+    if (m_status == "repair") 
+    {
+       m_enterPolicy = std::make_unique<policy::RepairPolicy>();
+    }
+    else if(m_status == "normal")
+    {
+        m_enterPolicy = std::make_unique<policy::StandartPolicy>();
+    }
 }
-
 
 } // namespace checkpoint

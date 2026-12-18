@@ -26,9 +26,6 @@ public:
     Pass operator=(const Pass&) = delete;
     Pass& operator=(Pass&&)     = delete;
     ~Pass();
-        
-    void InvalidatePass();
-    void ValidatePass();
 
     [[nodiscard]] std::int32_t GetPassCount()
     {
