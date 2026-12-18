@@ -35,4 +35,9 @@ const person::Contractor* AccesSystem::FindContractorByLastName(
     return found != m_AllContractor.end() ? found->get() : nullptr;
 }
 
+void AccesSystem::DisplayEmployees() const
+{
+    PrintAll(m_AllEmployee);
+}
+
 }

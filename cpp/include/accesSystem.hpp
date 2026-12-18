@@ -31,9 +31,13 @@ public:
     {
         for (const auto& element : container)
         {
-            if constexpr (requires { std::cout << *element; })
+            if constexpr (requires { element->DisplayInfo(); })
             {
-                std::cout << *element << '\n';
+                element->DisplayInfo();
+            }
+            else if constexpr (requires { element.DisplayInfo(); })
+            {
+                element.DisplayInfo();
             }
             else
             {
@@ -41,6 +45,8 @@ public:
             }
         }
     };
+
+    void DisplayEmployees() const;
 };
 
 }

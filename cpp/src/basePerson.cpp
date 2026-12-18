@@ -6,9 +6,7 @@ BasePerson::BasePerson(std::string_view firstName, std::string_view lastName, st
     : m_firstName{ firstName }
     , m_lastName{ lastName }
     , m_middleName{ middleName }
-    {
-        std::cout << "Вызван конструкор с параметрами BasePerson\n";
-    }
+    {}
 
 void BasePerson::DisplayInfo() const 
 {
