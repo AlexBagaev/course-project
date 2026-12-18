@@ -20,7 +20,7 @@ public:
     RepairPolicy()  = default;
     ~RepairPolicy() = default;
 
-    [[nodiscard]] bool CheckPass(const pass::Pass &pass, const checkpoint::Checkpoint& checkpoint) const override
+    [[nodiscard]] bool CheckPass(const pass::Pass &pass, const checkpoint::Checkpoint& ) const override
     {
         return CheckAccessLevel(pass) && CheckStatus(pass);
     }
