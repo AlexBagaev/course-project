@@ -18,7 +18,7 @@ public class AccessSystem {
 
     /** Аналог SortEmployeesByLastName() с std::ranges::sort. */
     public void sortEmployeesByLastName() {
-        allEmployees.sort(Comparator.comparing(Employee::getLastName));
+        allEmployees.sort((e1, e2) -> e1.getLastName().compareTo(e2.getLastName()));
     }
 
     public Contractor findContractorByLastName(String lastName) {
