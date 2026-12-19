@@ -1,7 +1,11 @@
 #pragma once
 
 #include "pass.hpp"
-#include "checkpoint.hpp"
+
+namespace checkpoint
+{
+    class Checkpoint;
+};
 
 namespace policy 
 {
@@ -11,7 +15,7 @@ class IAccessPolicy
 public:
 virtual ~IAccessPolicy() = default;
 
-virtual [[nodiscard]] bool CheckPass(const pass::Pass &pass, const checkpoint::Checkpoint& checkpoint) const = 0;
+[[nodiscard]] virtual bool CheckPass(const pass::Pass &pass, const checkpoint::Checkpoint& checkpoint) const = 0;
 };
 
 };

@@ -7,9 +7,7 @@ Employee::Employee(std::string_view firstName, std::string_view lastName, std::s
     , std::string_view positionType)
     : BasePerson(firstName,lastName, middleName)
     , m_positionType{ positionType }
-{
-    std::cout << "Вызыван конструктор с параметрами Employee\n";
-}
+{}
 
 
 void Employee::CalculateAccessLevel()
@@ -46,6 +44,7 @@ void Employee::CreatePass()
         throw("Пропусков не может быть больше одного!");
     }
 
+    m_pass = std::make_unique<pass::Pass>();
     CalculateAccessLevel();
     
     if (m_positionType == "office" || m_positionType == "офис") 

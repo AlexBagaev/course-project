@@ -38,7 +38,7 @@ public:
         out << record << '\n';
     }
 
-    out << "Всего посетителей: " << journal.count;
+    out << "Всего посетителей: " << journal.m_count;
 
     return out;
     }
