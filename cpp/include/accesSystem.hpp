@@ -27,23 +27,13 @@ public:
     [[nodiscard]] const person::Contractor* FindContractorByLastName(
         std::string_view lastName) const;
 
-    inline static const auto PrintAll = [](const auto& container)
+    static inline constexpr auto PrintAll = [](const auto& container)
     {
         for (const auto& element : container)
         {
-            if constexpr (requires { element->DisplayInfo(); })
-            {
-                element->DisplayInfo();
-            }
-            else if constexpr (requires { element.DisplayInfo(); })
-            {
-                element.DisplayInfo();
-            }
-            else
-            {
-                std::cout << element << '\n';
-            }
+            std::cout << element << ";\n";
         }
+        std::cout << "\n";
     };
 
     void DisplayEmployees() const;
