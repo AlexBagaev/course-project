@@ -8,6 +8,7 @@
 #include "iAccessPolicy.hpp"
 #include "repairPolicy.hpp"
 #include "standartPolicy.hpp"
+#include <functional>
 
 namespace checkpoint 
 {
@@ -16,7 +17,7 @@ class Checkpoint
 private:
     std::string m_checkpointName;
     std::int32_t m_zoneAccessLevel;
-    std::unique_ptr<policy::IAccessPolicy> m_enterPolicy;
+    std::function<bool(const pass::Pass&, const Checkpoint&)> m_enterPolicy;
     std::string m_status{ "normal" };
 
 public:
