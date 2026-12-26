@@ -39,7 +39,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>passsystem.Program</mainClass>
+                            <mainClass>Program</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

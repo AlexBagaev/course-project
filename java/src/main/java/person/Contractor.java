@@ -1,4 +1,6 @@
-package passsystem;
+package person;
+
+import passsystem.NoPassException;
 
 public final class Contractor extends BasePerson implements PassManagable {
   private String company;

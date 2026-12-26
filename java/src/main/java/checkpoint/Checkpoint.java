@@ -1,4 +1,6 @@
-package passsystem;
+package checkpoint;
+
+import person.Pass;
 
 public class Checkpoint {
 

@@ -1,4 +1,4 @@
-package passsystem;
+package person;
 
 public abstract class BasePerson {
   private String firstName;

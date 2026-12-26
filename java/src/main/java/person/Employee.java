@@ -1,4 +1,6 @@
-package passsystem;
+package person;
+
+import passsystem.NoPassException;
 
 public class Employee extends BasePerson implements PassManagable{
   private String positionType;

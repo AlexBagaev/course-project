@@ -1,4 +1,4 @@
-package passsystem;
+package person;
 
 public interface PassManagable {
   void calculateAccessLevel();
