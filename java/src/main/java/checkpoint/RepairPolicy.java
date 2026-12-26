@@ -1,4 +1,6 @@
-package passsystem;
+package checkpoint;
+
+import person.Pass;
 
 final public class RepairPolicy implements Accessable {
 

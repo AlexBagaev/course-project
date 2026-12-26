@@ -1,4 +1,4 @@
-package passsystem;
+package person;
 
 public class Vizitor extends BasePerson{
 
