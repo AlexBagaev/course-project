@@ -8,10 +8,6 @@ Checkpoint::Checkpoint(std::string_view checkpointName,  std::int32_t zoneAccess
     , m_zoneAccessLevel{ zoneAccessLevel}
     {}
 
-
-void Checkpoint::PrintRez(const pass::Pass& pass) {
-}
-
 void Checkpoint::ChangePolicy()
 {
     if (m_status == "repair")

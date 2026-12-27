@@ -31,6 +31,11 @@ public:
     void CreatePass() override;
     void ActivatePass() override;
     void DisactivatePass() override;
+    
+    pass::Pass& GetPass() override
+    {
+        return *m_pass;
+    }
 
     [[nodiscard]] std::string GetType() const 
     {

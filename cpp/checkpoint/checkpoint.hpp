@@ -29,8 +29,6 @@ public:
     Checkpoint operator=(const Checkpoint&) = delete;
     Checkpoint operator=(Checkpoint&&)      = delete;
     ~Checkpoint()                           = default;
-    
-    void PrintRez(const pass::Pass& pass);
 
     void ChangePolicy();
 
