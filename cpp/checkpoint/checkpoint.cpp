@@ -12,17 +12,11 @@ void Checkpoint::ChangePolicy()
 {
     if (m_status == "repair")
     {
-        m_enterPolicy = [](const pass::Pass& pass, const Checkpoint& checkpoint)
-        {
-            return policy::RepairPolicy{}.CheckPass(pass, checkpoint);
-        };
+        m_enterPolicy = std::make_unique<policy::RepairPolicy>();
     }
     else if (m_status == "normal")
     {
-        m_enterPolicy = [](const pass::Pass& pass, const Checkpoint& checkpoint)
-        {
-            return policy::StandartPolicy{}.CheckPass(pass, checkpoint);
-        };
+        m_enterPolicy = std::make_unique<policy::StandartPolicy>();
     }
 }
 
