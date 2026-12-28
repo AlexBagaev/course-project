@@ -6,7 +6,9 @@ namespace checkpoint
 Checkpoint::Checkpoint(std::string_view checkpointName,  std::int32_t zoneAccessLevel)
     : m_checkpointName{ checkpointName }
     , m_zoneAccessLevel{ zoneAccessLevel}
-    {}
+    {
+        ChangePolicy();
+    }
 
 void Checkpoint::ChangePolicy()
 {

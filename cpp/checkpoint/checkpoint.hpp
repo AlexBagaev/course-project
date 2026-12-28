@@ -37,9 +37,14 @@ public:
         return m_zoneAccessLevel;
     }
 
-    [[noidscard]] std::string GetCheckpointName() const
+    [[nodiscard]] std::string GetCheckpointName() const
     {
         return m_checkpointName;
+    }
+
+    bool CheckPass(pass::Pass& pass) const
+    {
+        return m_enterPolicy->CheckPass(pass, *this);  
     }
 };
 } 
