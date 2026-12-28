@@ -36,5 +36,10 @@ public:
     {
         return m_zoneAccessLevel;
     }
+
+    [[noidscard]] std::string GetCheckpointName() const
+    {
+        return m_checkpointName;
+    }
 };
 } 
