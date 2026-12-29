@@ -26,10 +26,12 @@ private:
     AccessSystem& operator=(AccessSystem&&)      = delete;
     ~AccessSystem()                              = delete;
 
+    static bool FindObjects(auto& personResult, auto& checkpointResult, std::string_view id, std::string_view checkpointName);
+
 public:
 
     static void MakeEntrance(std::string_view id, std::string_view checkpointName);
     static void MakeExit(std::string_view id, std::string_view checkpointName);
 };
  
-}; // namespace system
+}; // namespace accessSystem
