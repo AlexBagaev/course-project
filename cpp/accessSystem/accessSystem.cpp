@@ -34,9 +34,6 @@ namespace accessSystem
 
     void AccessSystem::MakeEntrance(std::string_view id, std::string_view checkpointName)
     {   
-        m_allWorkers.push_back(std::make_unique<person::Employee>("Aleks","Aleks","Aleks","office"));
-        m_allWorkers[0]->CreatePass();
-        m_allCheckpoints.push_back(std::make_unique<checkpoint::Checkpoint>("chp1", 4));
 
         auto personPtr = m_allWorkers.end();
         auto checkpointPtr = m_allCheckpoints.end();
@@ -46,9 +43,18 @@ namespace accessSystem
             return;
         }
 
+        auto* abstractPtr = dynamic_cast<person::BasePerson*>((*personPtr).get());
+
+        if (abstractPtr->GetLocaleStatus() != nullptr)
+        {
+            std::cout << "Сотрудник уже на территории локации. Вход не возможен\n";
+            return;
+        }
+
         if ((*checkpointPtr)->CheckPass((*personPtr)->GetPass()))
         {
             std::cout << "Доступ разрешён\n";
+            abstractPtr->SetLocaleStatus((*checkpointPtr).get());
         }
         else 
         {
@@ -67,10 +73,25 @@ namespace accessSystem
         {
             return;
         }
+        
+        auto* abstractPtr = dynamic_cast<person::BasePerson*>((*personPtr).get());
+
+        if (abstractPtr->GetLocaleStatus() == nullptr) 
+        {
+            std::cout << "Сотрудник не обнаружен на локации\n";
+            return;
+        }
+
+        if (abstractPtr->GetLocaleStatus() != (*checkpointPtr).get())
+        {
+            std::cout << "Выход через данное КПП невозможен\n";
+            return;
+        }
 
         if ((*checkpointPtr)->CheckPass((*personPtr)->GetPass()))
         {
             std::cout << "Доступ разрешён\n";
+            abstractPtr->SetLocaleStatus(nullptr);
         }
         else 
         {
