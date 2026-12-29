@@ -99,4 +99,198 @@ namespace accessSystem
         }
  
     }
+
+    
+void AccessSystem::AddSubject()
+{
+    std::string firstName;
+    std::string middleName;
+    std::string lastName;
+    std::int32_t type{};
+    std::int32_t chooseType{};
+    std::string positionType;
+    std::string companyName;
+
+    // Ввод имени
+    do
+    {
+        std::cout << "\nВведите имя сотрудника: ";
+        std::getline(std::cin, firstName);
+
+        if (firstName.empty())
+            std::cout << "\nИмя не может быть пустым!\n";
+
+    } while (firstName.empty());
+
+    // Ввод фамилии
+    do
+    {
+        std::cout << "\nВведите фамилию сотрудника: ";
+        std::getline(std::cin, lastName);
+
+        if (lastName.empty())
+            std::cout << "\nФамилия не может быть пустой!\n";
+
+    } while (lastName.empty());
+
+    // Ввод отчества
+    do
+    {
+        std::cout << "\nВведите отчество сотрудника: ";
+        std::getline(std::cin, middleName);
+
+        if (middleName.empty())
+            std::cout << "\nОтчество не может быть пустым!\n";
+
+    } while (middleName.empty());
+
+    // Выбор типа субъекта
+    do
+    {
+        std::cout << "\nВыберите тип:"
+                  << "\n1 - Сотрудник"
+                  << "\n2 - Подрядчик"
+                  << "\nВаш выбор: ";
+
+        if (!(std::cin >> type))
+        {
+            std::cout << "\nНеобходимо ввести число!\n";
+            std::cin.clear();
+            type = 0;
+        }
+
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(), '\n'
+        );
+
+        if (type != 1 && type != 2)
+            std::cout << "\nВыбран вариант не из ответов!\n";
+
+    } while (type != 1 && type != 2);
+
+    switch (type)
+    {
+        case 1:
+        {
+            // Выбор должности сотрудника
+            do
+            {
+                std::cout << "\nВыберите тип позиции:"
+                          << "\n1 - Офисный рабочий"
+                          << "\n2 - Рабочий"
+                          << "\n3 - Сотрудник охраны"
+                          << "\nВаш выбор: ";
+
+                if (!(std::cin >> chooseType))
+                {
+                    std::cout << "\nНеобходимо ввести число!\n";
+                    std::cin.clear();
+                    chooseType = 0;
+                }
+
+                std::cin.ignore(
+                    std::numeric_limits<std::streamsize>::max(), '\n'
+                );
+
+                if (chooseType < 1 || chooseType > 3)
+                    std::cout << "\nВыбран вариант не из ответов!\n";
+
+            } while (chooseType < 1 || chooseType > 3);
+
+            switch (chooseType)
+            {
+                case 1:
+                    positionType = "office";
+                    break;
+
+                case 2:
+                    positionType = "worker";
+                    break;
+
+                case 3:
+                    positionType = "security";
+                    break;
+            }
+
+            m_allWorkers.push_back(
+                std::make_unique<person::Employee>(
+                    firstName,
+                    middleName,
+                    lastName,
+                    positionType
+                )
+            );
+
+            m_allWorkers.back()->CreatePass();
+            break;
+        }
+
+        case 2:
+        {
+            // Ввод названия компании
+            do
+            {
+                std::cout << "\nВведите название компании: ";
+                std::getline(std::cin, companyName);
+
+                if (companyName.empty())
+                    std::cout << "\nНазвание компании не может быть пустым!\n";
+
+            } while (companyName.empty());
+
+            // Выбор типа компании
+            do
+            {
+                std::cout << "\nВыберите тип компании:"
+                          << "\n1 - Ремонтная"
+                          << "\n2 - Доставка"
+                          << "\n3 - Экологический надзор"
+                          << "\nВаш выбор: ";
+
+                if (!(std::cin >> chooseType))
+                {
+                    std::cout << "\nНеобходимо ввести число!\n";
+                    std::cin.clear();
+                    chooseType = 0;
+                }
+
+                std::cin.ignore(
+                    std::numeric_limits<std::streamsize>::max(), '\n'
+                );
+
+                if (chooseType < 1 || chooseType > 3)
+                    std::cout << "\nВыбран вариант не из ответов!\n";
+
+            } while (chooseType < 1 || chooseType > 3);
+
+            switch (chooseType)
+            {
+                case 1:
+                    positionType = "repair";
+                    break;
+
+                case 2:
+                    positionType = "logistics";
+                    break;
+
+                case 3:
+                    positionType = "ecology";
+                    break;
+            }
+
+            m_allWorkers.push_back(
+                std::make_unique<person::Contractor>(
+                    firstName,
+                    middleName,
+                    lastName,
+                    companyName,
+                    positionType
+                )
+            );
+
+            m_allWorkers.back()->CreatePass();
+            break;
+        }
+    }
+}
 };
