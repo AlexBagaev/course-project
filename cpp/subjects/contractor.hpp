@@ -32,7 +32,7 @@ public:
     void ActivatePass() override;
     void DisactivatePass() override;
     
-    pass::Pass& GetPass() override
+    pass::Pass& GetPass() const override
     {
         return *m_pass;
     }

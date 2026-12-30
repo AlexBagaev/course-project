@@ -63,7 +63,7 @@ public:
         m_localeStatus = localeStatus;
     }
 
-    checkpoint::Checkpoint* GetLocaleStatus()
+    checkpoint::Checkpoint* GetLocaleStatus() const 
     {
         return m_localeStatus;
     }

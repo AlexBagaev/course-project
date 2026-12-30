@@ -30,7 +30,6 @@ void Employee::CalculateAccessLevel()
 void Employee::DisplayInfo() const 
 {
     std::cout <<"Информация о сотруднике ТЭЦ\n";
-    BasePerson::DisplayInfo();
     std::cout <<"Должность сотрудника: " << m_positionType << std::endl;
     std::cout <<"Уровень доступа: " << m_pass->GetAccessLevel() << std::endl;
 }

@@ -34,6 +34,8 @@ public:
     static void MakeExit(std::string_view id, std::string_view checkpointName);
     static void AddSubject();
     static void DeleteSubject(std::string_view id);
+    static void PrintInfoPersonal();
+    static void PrintInfoCheckpoint();
 };
  
 }; // namespace accessSystem
