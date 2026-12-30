@@ -31,7 +31,7 @@ protected:
 
 public:
     virtual ~BasePerson() = default; 
-    virtual void DisplayInfo() const;
+    virtual void DisplayInfo() const = 0;
 
     [[nodiscard]] std::string GetType() const
     {
