@@ -31,6 +31,7 @@ public:
     ~Checkpoint()                           = default;
 
     void ChangePolicy();
+    void DisplayInfo();
 
     [[nodiscard]] std::int32_t GetAccessLevel() const 
     {

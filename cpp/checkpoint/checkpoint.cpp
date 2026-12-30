@@ -22,4 +22,10 @@ void Checkpoint::ChangePolicy()
     }
 }
 
-} // namespace checkpoint
+void Checkpoint::DisplayInfo()
+{
+    std::cout << "Системное имя: " << GetCheckpointName() << std::endl;
+    std::cout << "Уровень доступа: " << GetAccessLevel() << std::endl;
+}
+
+} // namespace checkpoints

@@ -312,5 +312,93 @@ namespace accessSystem
         }
     }
 
-    
+    void AccessSystem::FirstLaunch()
+    {   
+        // Создание кпп 
+        m_allCheckpoints.push_back(std::make_unique<checkpoint::Checkpoint>("office", 2));
+        m_allCheckpoints.push_back(std::make_unique<checkpoint::Checkpoint>("storage", 1));
+        m_allCheckpoints.push_back(std::make_unique<checkpoint::Checkpoint>("boiler", 3));
+        m_allCheckpoints.push_back(std::make_unique<checkpoint::Checkpoint>("turbine", 3));
+        m_allCheckpoints.push_back(std::make_unique<checkpoint::Checkpoint>("electrical", 3));
+
+        // Создание персонала
+        m_allWorkers.push_back(
+            std::make_unique<person::Contractor>(
+                "Алексей",
+                "Рыбаков",
+                "Андреевич",
+                "ООО ЭкоСити",
+                "ecology"
+            )
+        );
+        m_allWorkers.back()->CreatePass();
+                m_allWorkers.push_back(
+            std::make_unique<person::Contractor>(
+                "Алексей",
+                "Пасатижкин",
+                "Викторович",
+                "ООО Ремонт",
+                "repair"
+            )
+        );
+        m_allWorkers.back()->CreatePass();
+        m_allWorkers.push_back(
+            std::make_unique<person::Contractor>(
+                "Игорь",
+                "Быстроногов",  
+                "Петрович",
+                "ООО Грузилка",
+                "logistics"
+            )
+        );
+        m_allWorkers.back()->CreatePass();
+        m_allWorkers.push_back(
+        std::make_unique<person::Employee>(
+            "Виталий",
+            "Синтепон",
+            "Григорьевич",
+            "worker"
+        )
+        );
+        m_allWorkers.back()->CreatePass();
+        m_allWorkers.push_back(
+        std::make_unique<person::Employee>(
+            "Николай",
+            "Белов",
+            "Николаевич",
+            "office"
+        )
+        );
+        m_allWorkers.back()->CreatePass();
+        m_allWorkers.push_back(
+        std::make_unique<person::Employee>(
+            "Иван",
+            "Иванов",
+            "Иванович",
+            "security"
+        )
+        );
+        m_allWorkers.back()->CreatePass();
+    }
+
+    void AccessSystem::PrintInfoPersonal()
+    {   
+        person::BasePerson* abstractPtr;
+
+        for (auto& worker : m_allWorkers)
+        {
+            abstractPtr = dynamic_cast<person::BasePerson*>(worker.get());
+            abstractPtr->DisplayInfo();
+            std::cout << "--------------------------------------------------------------\n";
+        }
+    }
+
+    void AccessSystem::PrintInfoCheckpoint()
+    {
+        for (auto& checkpoint : m_allCheckpoints) 
+        {
+            checkpoint->DisplayInfo();
+            std::cout << "--------------------------------------------------------------\n";
+        }
+    }
 };

@@ -36,6 +36,7 @@ public:
     static void DeleteSubject(std::string_view id);
     static void PrintInfoPersonal();
     static void PrintInfoCheckpoint();
+    static void FirstLaunch();
 };
  
 }; // namespace accessSystem
