@@ -7,6 +7,7 @@
 #include "checkpoint.hpp"
 #include "contractor.hpp"
 #include "employee.hpp"
+#include "accessSystem/accessSystem.hpp"
 
 #include <vector>
 #include <list>

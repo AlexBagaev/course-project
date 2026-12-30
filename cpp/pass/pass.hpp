@@ -25,7 +25,7 @@ public:
     Pass(Pass&&)                = delete;
     Pass operator=(const Pass&) = delete;
     Pass& operator=(Pass&&)     = delete;
-    ~Pass();
+    ~Pass()                     = default;
 
     [[nodiscard]] std::int32_t GetPassCount()
     {

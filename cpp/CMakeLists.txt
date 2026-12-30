@@ -29,6 +29,10 @@ add_executable(cpp
     "subjects/employee.hpp"
     "subjects/vizitor.hpp"
     "subjects/IPassManage.hpp"
+
+    #accessSystem
+    "accessSystem/accessSystem.hpp"
+    "accessSystem/accessSystem.cpp"
 )
 
 target_include_directories(cpp PRIVATE
@@ -36,6 +40,7 @@ target_include_directories(cpp PRIVATE
     ${CMAKE_SOURCE_DIR}/pass
     ${CMAKE_SOURCE_DIR}/checkpoint
     ${CMAKE_SOURCE_DIR}/subjects
+    ${CMAKE_SOURCE_DIR}/accessSystem
 )
 
 set_target_properties(cpp PROPERTIES

@@ -26,11 +26,16 @@ public:
     Employee& operator=(Employee&&)      = delete;
     ~Employee()                          = default;
 
-    void  CalculateAccessLevel() override;
+    void CalculateAccessLevel() override;
     void DisplayInfo() const override;
     void CreatePass() override;
     void ActivatePass() override;
     void DisactivatePass() override;
+
+    pass::Pass& GetPass() const override
+    {
+        return *m_pass;
+    }
 
     [[nodiscard]] std::string GetType() const
     {

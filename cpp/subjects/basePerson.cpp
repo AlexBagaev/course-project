@@ -7,10 +7,4 @@ BasePerson::BasePerson(std::string_view firstName, std::string_view lastName, st
     , m_lastName{ lastName }
     , m_middleName{ middleName }
     {}
-
-void BasePerson::DisplayInfo() const 
-{
-    std::cout << "ФИО: " << m_firstName + " " << m_middleName + " " << m_lastName << std::endl;
-}
-
 };

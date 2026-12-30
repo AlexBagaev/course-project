@@ -28,11 +28,18 @@ void Contractor::CalculateAccessLevel()
 }
 
 void Contractor::DisplayInfo() const 
-{
-    std::cout <<"Информация о работнике компании " << m_company << std::endl;
-    BasePerson::DisplayInfo();
-    std::cout << "Сфера деятельности компании: " << m_workField << std::endl;
-    std::cout <<"Уровень доступа: " << m_pass->GetAccessLevel() << std::endl;
+{   
+    auto status = GetLocaleStatus();
+
+    std::cout << GetFirstName() << " " << GetMiddleName() << " " << GetLastName() << std::endl;
+    std::cout << "Id = " << this->GetPass().GetId() << std::endl;
+    std::cout << "Название компании: " << m_company;
+    std::cout << ", Специализация - " << m_workField << std::endl;
+    std::cout << "Статус: "
+    << (status == nullptr
+        ? "Не на работе"
+        : "Находится в " + status->GetCheckpointName())
+    << std::endl;
 }
 
 void Contractor::CreatePass() 

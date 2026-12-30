@@ -17,7 +17,7 @@ class Checkpoint
 private:
     std::string m_checkpointName;
     std::int32_t m_zoneAccessLevel;
-    std::function<bool(const pass::Pass&, const Checkpoint&)> m_enterPolicy;
+    std::unique_ptr<policy::IAccessPolicy> m_enterPolicy;
     std::string m_status{ "normal" };
 
 public:
@@ -29,14 +29,23 @@ public:
     Checkpoint operator=(const Checkpoint&) = delete;
     Checkpoint operator=(Checkpoint&&)      = delete;
     ~Checkpoint()                           = default;
-    
-    void PrintRez(const pass::Pass& pass);
 
     void ChangePolicy();
+    void DisplayInfo();
 
     [[nodiscard]] std::int32_t GetAccessLevel() const 
     {
         return m_zoneAccessLevel;
+    }
+
+    [[nodiscard]] std::string GetCheckpointName() const
+    {
+        return m_checkpointName;
+    }
+
+    bool CheckPass(pass::Pass& pass) const
+    {
+        return m_enterPolicy->CheckPass(pass, *this);  
     }
 };
 } 

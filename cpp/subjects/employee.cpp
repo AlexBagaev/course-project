@@ -22,17 +22,23 @@ void Employee::CalculateAccessLevel()
     } 
     else if(m_positionType == "security" || m_positionType == "охрана")
     {
-        m_pass->SetAccessLevel(4); 
+        m_pass->SetAccessLevel(5); 
     }
    
 }
 
 void Employee::DisplayInfo() const 
 {
-    std::cout <<"Информация о сотруднике ТЭЦ\n";
-    BasePerson::DisplayInfo();
+    auto status = GetLocaleStatus();
+
+    std::cout << GetFirstName() << " " << GetMiddleName() << " " << GetLastName() << std::endl;   
+    std::cout << "Id = " << this->GetPass().GetId() << std::endl; 
     std::cout <<"Должность сотрудника: " << m_positionType << std::endl;
-    std::cout <<"Уровень доступа: " << m_pass->GetAccessLevel() << std::endl;
+    std::cout << "Статус: "
+    << (status == nullptr
+        ? "Не на работе"
+        : "Находится в " + status->GetCheckpointName())
+    << std::endl;
 }
 
 void Employee::CreatePass() 

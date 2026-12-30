@@ -5,7 +5,8 @@
 #include <string>
 #include <memory>
 #include <string_view>
-#include "pass.hpp"
+#include "pass/pass.hpp"
+#include "checkpoint/checkpoint.hpp"
 
 namespace person
 {
@@ -18,6 +19,7 @@ private:
     std::string m_firstName{ BASE_NAME };
     std::string m_lastName{ BASE_NAME };
     std::string m_middleName{ BASE_NAME };
+    checkpoint::Checkpoint* m_localeStatus{ nullptr };
     
 protected:
     BasePerson(std::string_view firstName, std::string_view lastName, std::string_view middleName);
@@ -29,7 +31,7 @@ protected:
 
 public:
     virtual ~BasePerson() = default; 
-    virtual void DisplayInfo() const;
+    virtual void DisplayInfo() const = 0;
 
     [[nodiscard]] std::string GetType() const
     {
@@ -55,6 +57,16 @@ public:
     {
         m_firstName = firstName;
     }
+
+    void SetLocaleStatus(checkpoint::Checkpoint* localeStatus)
+    {
+        m_localeStatus = localeStatus;
+    }
+
+    checkpoint::Checkpoint* GetLocaleStatus() const 
+    {
+        return m_localeStatus;
+    }
 };
 
-};
+} // namespace person
