@@ -30,10 +30,10 @@ private:
 
 public:
 
-    static void MakeEntrance(std::string_view id, std::string_view checkpointName);
-    static void MakeExit(std::string_view id, std::string_view checkpointName);
+    static void MakeEntrance();
+    static void MakeExit();
     static void AddSubject();
-    static void DeleteSubject(std::string_view id);
+    static void DeleteSubject();
     static void PrintInfoPersonal();
     static void PrintInfoCheckpoint();
     static void FirstLaunch();

@@ -32,11 +32,39 @@ namespace accessSystem
         return true;
     }
 
-    void AccessSystem::MakeEntrance(std::string_view id, std::string_view checkpointName)
+    void AccessSystem::MakeEntrance()
     {   
-
+        std::string inputPerson, inputCheckpoint;
         auto personPtr = m_allWorkers.end();
         auto checkpointPtr = m_allCheckpoints.end();
+
+        do 
+        {   
+            std::cout << "Введите id сотрудника: ";
+            std::getline(std::cin, inputPerson);
+
+            if (inputPerson.empty()) 
+            {
+                std::cout << "Ошибка: ввод не может быть пустым!\n";
+            }
+
+        } while (inputPerson.empty());
+
+        std::string id = inputPerson;
+
+        do 
+        {   
+            std::cout << "Введите системное имя КПП: ";
+            std::getline(std::cin, inputPerson);
+
+            if (inputPerson.empty()) 
+            {
+                std::cout << "Ошибка: ввод не может быть пустым!\n";
+            }
+
+        } while (inputPerson.empty());
+
+        std::string checkpointName = inputCheckpoint;
 
         if (!AccessSystem::FindObjects(personPtr, checkpointPtr, id, checkpointName))
         {
@@ -63,11 +91,39 @@ namespace accessSystem
 
     } 
 
-    void AccessSystem::MakeExit(std::string_view id, std::string_view checkpointName)
+    void AccessSystem::MakeExit()
     {   
-
+        std::string inputPerson, inputCheckpoint;
         auto personPtr = m_allWorkers.end();
         auto checkpointPtr = m_allCheckpoints.end();
+
+        do 
+        {   
+            std::cout << "Введите id сотрудника: ";
+            std::getline(std::cin, inputPerson);
+
+            if (inputPerson.empty()) 
+            {
+                std::cout << "Ошибка: ввод не может быть пустым!\n";
+            }
+
+        } while (inputPerson.empty());
+
+        std::string id = inputPerson;
+
+        do 
+        {   
+            std::cout << "Введите системное имя КПП: ";
+            std::getline(std::cin, inputPerson);
+
+            if (inputPerson.empty()) 
+            {
+                std::cout << "Ошибка: ввод не может быть пустым!\n";
+            }
+
+        } while (inputPerson.empty());
+
+        std::string checkpointName = inputCheckpoint;
 
         if (!AccessSystem::FindObjects(personPtr, checkpointPtr, id, checkpointName))
         {
@@ -294,8 +350,23 @@ namespace accessSystem
         }
     }
 
-    void AccessSystem::DeleteSubject(std::string_view id)
-    {
+    void AccessSystem::DeleteSubject()
+    {   
+        std::string inputPerson;
+
+        do {   
+            std::cout << "Введите id сотрудника: ";
+            std::getline(std::cin, inputPerson);
+
+            if (inputPerson.empty()) 
+            {
+                std::cout << "Ошибка: ввод не может быть пустым!\n";
+            }
+
+        } while (inputPerson.empty());
+
+        std::string id = inputPerson;
+
         auto result = std::erase_if(m_allWorkers, [id](const auto& person) {
             return person->GetPass().GetId() == id;
         });
